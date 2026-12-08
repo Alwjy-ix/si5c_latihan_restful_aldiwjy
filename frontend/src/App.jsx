@@ -10,11 +10,12 @@ function TabelProdi({ data }) {
     <div className="kartu tabel-wrap">
       <table>
         <thead>
-          <tr><th>Kode</th><th>Nama</th></tr>
+          <tr><th>No</th><th>Kode</th><th>Nama</th></tr>
         </thead>
         <tbody>
-          {data.map((p) => (
+          {data.map((p, index) => (
             <tr key={p._id}>
+              <td><b>{index + 1}</b></td>
               <td><b>{p.kode}</b></td>
               <td>{p.nama}</td>
             </tr>
