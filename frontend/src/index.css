@@ -1,111 +1,140 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1d2330;
+  --muted: #667085;
+  --border: #e3e6eb;
+  --primary: #2f5bd3;
+  --primary-text: #ffffff;
+  --danger: #c0392b;
+  --danger-bg: #fdecea;
+  --badge-bg: #e8eefc;
+  --badge-text: #2a4fb5;
+  --row-hover: #f8f9fb;
+  --radius: 10px;
+  color-scheme: light;
 }
-
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+    --bg: #12151b;
+    --surface: #1b1f27;
+    --text: #e6e8ec;
+    --muted: #98a2b3;
+    --border: #2c323d;
+    --primary: #5b82ec;
+    --primary-text: #0d1220;
+    --danger: #f08277;
+    --danger-bg: #3a1d1a;
+    --badge-bg: #23304f;
+    --badge-text: #a9c0ff;
+    --row-hover: #20252e;
+    color-scheme: dark;
   }
 }
 
+* { box-sizing: border-box; }
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+a { color: var(--primary); }
+h1 { font-size: 1.5rem; margin: 0; }
+h2 { font-size: 1.2rem; margin: 0 0 16px; }
+
+/* ---------- Kerangka ---------- */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+.topbar-inner {
+  max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+.menu { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+.menu a {
+  padding: 6px 12px; border-radius: 8px; color: var(--muted); text-decoration: none;
+}
+.menu a:hover { background: var(--row-hover); color: var(--text); }
+.menu a.active { background: var(--badge-bg); color: var(--badge-text); font-weight: 600; }
+.akun { display: flex; align-items: center; gap: 10px; }
+.konten { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+.judul-halaman {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* ---------- Kartu & tabel ---------- */
+.kartu { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.tabel-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--row-hover); }
+.kanan { text-align: right; }
+.nowrap { white-space: nowrap; }
+.mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, Consolas, monospace; }
+.kosong { padding: 24px; text-align: center; color: var(--muted); margin: 0; }
+.redup { color: var(--muted); }
+.tengah { text-align: center; }
+
+.badge {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  background: var(--badge-bg); color: var(--badge-text); font-size: 0.8rem; font-weight: 600;
+}
+.badge.role-admin { background: var(--danger-bg); color: var(--danger); }
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-block; border: 1px solid var(--primary); background: var(--surface);
+  color: var(--primary); padding: 7px 14px; border-radius: 8px; font: inherit;
+  cursor: pointer; text-decoration: none;
+}
+.btn:hover { filter: brightness(0.96); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.utama { background: var(--primary); color: var(--primary-text); }
+.btn.tipis { border-color: var(--border); color: var(--text); }
+.btn.bahaya { border-color: var(--danger); color: var(--danger); }
+.btn.kecil { padding: 3px 10px; font-size: 0.85rem; }
+.btn.lebar { width: 100%; }
+
+/* ---------- Formulir ---------- */
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; font-size: 0.9rem; }
+.field > span { font-weight: 600; }
+.wajib { color: var(--danger); font-style: normal; }
+input, select {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); width: 100%;
+}
+input:focus, select:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+
+.filter {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0 12px; margin-bottom: 8px;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.error {
+  background: var(--danger-bg); color: var(--danger); border-radius: 8px;
+  padding: 10px 14px; margin-bottom: 14px;
 }
+.error ul { margin: 6px 0 0; padding-left: 20px; }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+/* ---------- Dialog ---------- */
+.dialog {
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
+  width: min(460px, calc(100vw - 32px)); background: var(--surface); color: var(--text);
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
+.dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+.aksi-dialog { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap; margin-top: 14px;
 }
+.pagination-tombol { display: flex; align-items: center; gap: 10px; }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
+/* ---------- Halaman masuk ---------- */
+.auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.auth { width: min(380px, 100%); padding: 28px; }
+.auth h1 { margin-bottom: 2px; }
